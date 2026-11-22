@@ -4,6 +4,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { Button } from 'react-bootstrap';
 import '../Webstyles/main_side.css';
 import '../Webstyles/bootstrapError_style.css';
+import { csrfFetch } from '../Security/csrf.js';
 import config from '../Auth_section/config'; // Adjust the path as needed
 import usePullToRefresh from '../Hooks/Refreshpull';
 import useAuth from '../Hooks/UseAuth';
@@ -188,7 +189,7 @@ useEffect(() => {
     const fetchClasses = async () => {
         try {
             console.log('Fetching classes...');
-            const response = await fetch(`${config.API_URL}/get-classes`, {
+            const response = await csrfFetch(`${config.API_URL}/get-classes`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -288,13 +289,13 @@ useEffect(() => {
             try {
 
                 const url = editingId
-                    ? `${config.API_URL}/edit-class/${editingId}`
-                    : `${config.API_URL}/add-class`;
+                    ? `/edit-class/${editingId}`
+                    : `/add-class`;
                 const method = editingId ? 'PUT' : 'POST';
 
                 console.log('Sending class data:', classData);
 
-                const response = await fetch(url, {
+                const response = await csrfFetch(url, {
                     method: method,
                     credentials: 'include',
                     headers: { 'Content-Type': 'application/json' },
@@ -410,7 +411,7 @@ useEffect(() => {
 
         try {
             console.log('Deleting class:', id);
-            const response = await fetch(`${config.API_URL}/delete-class/${id}`, {
+            const response = await csrfFetch(`/delete-class/${id}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',

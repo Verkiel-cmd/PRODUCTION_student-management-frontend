@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../Webstyles/updatestyle.css';
 import '../Webstyles/bootstrapError_style.css';
+import { csrfFetch } from '../Security/csrf.js';
 import  config from'../Auth_section/config';
 
 function UpdateStudent() {
@@ -69,7 +70,7 @@ function UpdateStudent() {
   useEffect(() => {
     const fetchStudentData = async () => {
       try {
-        const response = await fetch(`${config.API_URL}/students/${id}`, {
+        const response = await csrfFetch(`/students/${id}`, {
           credentials: 'include',
         });
 

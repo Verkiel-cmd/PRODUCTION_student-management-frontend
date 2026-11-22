@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import React, { useEffect, useState, useRef } from 'react';
 import '../Webstyles/main_side.css';
+import { csrfFetch } from '../Security/csrf.js';
 import config from '../Auth_section/config';
 import usePullToRefresh from '../Hooks/Refreshpull';
 
@@ -41,7 +42,7 @@ function Settings() {
       setSavingUsername(true);
       setUserMsg({ text: '', type: '' });
       try {
-          const res = await fetch(`${config.API_URL}/update-username`, {
+          const res = await csrfFetch(`/update-username`, {
               method: 'PUT',
               headers: { 'Content-Type': 'application/json' },
               credentials: 'include',
@@ -110,7 +111,7 @@ function Settings() {
         try {
             const formData = new FormData();
             formData.append('profilePicture', selectedFile);
-            const res = await fetch(`${config.API_URL}/upload-profile-picture`, {
+            const res = await csrfFetch(`/upload-profile-picture`, {
                 method: 'POST',
                 credentials: 'include',
                 body: formData

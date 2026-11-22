@@ -8,6 +8,7 @@ import config from '../Auth_section/config';
 import axios from 'axios';
 import usePullToRefresh from '../Hooks/Refreshpull';
 import useAuth from '../Hooks/UseAuth';
+import { csrfFetch, resetCsrfToken } from '../Security/csrf.js';
 import { useCallback } from 'react';
 
 
@@ -93,14 +94,10 @@ useEffect(() => {
   };
 
   const handleDelete = async (id) => {
-    try {
-      const response = await fetch(`${config.API_URL}/students/${id}`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        credentials: 'include', 
-      });
+     try {
+       const response = await csrfFetch(`/students/${id}`, {
+       method: 'DELETE'
+    });
 
       if (!response.ok) {
         throw new Error('Failed to delete student');

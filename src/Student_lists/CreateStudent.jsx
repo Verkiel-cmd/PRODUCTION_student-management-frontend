@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../Webstyles/createstyle.css';
 import '../Webstyles/bootstrapError_style.css';
+import { csrfFetch } from '../Security/csrf.js';
 import config from '../Auth_section/config'; // Adjust the path as needed
 
 function CreateStudent() {
@@ -105,7 +106,8 @@ function CreateStudent() {
     if (isValid) {
       try {
         console.log('Sending data to API:', { name, email, phone, address }); // Log the data being sent
-        const response = await fetch(`${config.API_URL}/students`, {
+
+        const response = await csrfFetch(`${config.API_URL}/students`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
