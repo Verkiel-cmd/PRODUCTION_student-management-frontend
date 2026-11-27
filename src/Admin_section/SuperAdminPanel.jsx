@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import config from '../Auth_section/config';
+import { csrfFetch } from '../Security/csrf.js';
 import '../Webstyles/superadmin.css';
 
 axios.defaults.withCredentials = true;
@@ -20,7 +21,7 @@ const SuperAdminPanel = () => {
 
   const fetchAdmins = async () => {
     try {
-      const res = await axios.get('/super-admin/admins');
+      const res = await csrfFetch('/super-admin/admins');
       if (res.data.success) {
         setAdmins(res.data.admins);
       } else {
@@ -38,7 +39,9 @@ const SuperAdminPanel = () => {
     
     setRevoking(adminId);
     try {
-      const res = await axios.post(`/super-admin/revoke/${adminId}`);
+      const res = await csrfFetch(`/super-admin/revoke/${adminId}`, {
+        method: 'POST'
+      });
       if (res.data.success) {
         setAdmins(admins.filter(a => a.id !== adminId));
         alert('Admin revoked successfully');

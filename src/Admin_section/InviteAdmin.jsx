@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import config from '../Auth_section/config';
+import { csrfFetch } from '../Security/csrf.js';
 import '../Webstyles/inviteadmin.css';
 
 axios.defaults.withCredentials = true;
@@ -73,8 +74,14 @@ const InviteAdmin = () => {
     try {
 
      if (!form.password) {
-      const res = await axios.post('/admin/promote', {
-        email: form.email.trim().toLowerCase()
+      const res = await csrfFetch('/admin/promote', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          email: form.email.trim().toLowerCase()
+        })
       });
 
       if (res.data.success) {
@@ -88,11 +95,17 @@ const InviteAdmin = () => {
       }
       
       } else {
-        const res = await axios.post('/admin/invite', {
-        username: form.username.trim(),
-        email: form.email.trim().toLowerCase(),
-        password: form.password
-      });
+        const res = await csrfFetch('/admin/invite', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            username: form.username.trim(),
+            email: form.email.trim().toLowerCase(),
+            password: form.password
+          })
+        });
 
       if (res.data.success) {
         setSuccess(`Admin "${res.data.admin.username}" created! They can now log in.`);
