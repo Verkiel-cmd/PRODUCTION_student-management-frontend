@@ -67,11 +67,13 @@ useEffect(() => {
   const handleLogout = async () => {
     try {
       await axios.post(`${config.API_URL}/logout`, {}, { withCredentials: true });
+      resetCsrfToken();
       localStorage.removeItem('user');
       navigate('/Auth_section/Frontlog', { replace: true });
     } catch (error) {
       console.error('Error during logout:', error);
       // Still clear local storage and redirect even if the API call fails
+      resetCsrfToken();
       localStorage.removeItem('user');
       navigate('/Auth_section/Frontlog', { replace: true });
     }

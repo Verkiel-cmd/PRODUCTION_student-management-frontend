@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { csrfFetch } from '../Security/csrf.js';
-import config from '../Auth_section/config';
 
 function DeleteStudent() {
 
@@ -12,7 +11,7 @@ function DeleteStudent() {
     if (id) {
       (async () => {
         try {
-          const response = await csrfFetch(`${config.API_URL}/students/${id}`, {
+          const response = await csrfFetch(`/students/${id}`, {
             method: 'DELETE',
             headers: {
               'Content-Type': 'application/json',

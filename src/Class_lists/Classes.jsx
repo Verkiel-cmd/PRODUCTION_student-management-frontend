@@ -189,7 +189,7 @@ useEffect(() => {
     const fetchClasses = async () => {
         try {
             console.log('Fetching classes...');
-            const response = await csrfFetch(`${config.API_URL}/get-classes`, {
+            const response = await csrfFetch(`/get-classes`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
