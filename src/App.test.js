@@ -1,3 +1,5 @@
+import { describe, test, expect } from 'vitest';
+
 describe('runtime sanity', () => {
   test('fetch is available', () => {
     expect(typeof fetch).toBe('function');
