@@ -62,19 +62,49 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 
 # Student Management System — Frontend
 
-React + Vite admin dashboard prototype for the Student Management System.
+## Table of Contents
+1. Overview
+2. Usage & Scope
+3. What It Does
+4. Architecture
+5. Technology Stack
+6. Deployment & Verification
+7. Related Repositories
+8. Maintainer
+9. License
 
-## Overview
-- Live target: `student-management-st.netlify.app`
-- Stack: React, Vite, ESLint, GitHub Actions
+## 1. Overview
+React + Vite frontend prototype for the Student Management System admin dashboard.
 
-## Verification & Testing
-- Run `npm ci` (or `npm install`), `npm run lint`, and `npm run build`.
+## 2. Usage & Scope
+Source-available portfolio/demonstration repository under PolyForm Strict License 1.0.0 (`LICENSE.md`). Non-commercial use only; no redistribution or derivative works without permission.
+
+## 3. What It Does
+- Provides the admin dashboard UI for interacting with the Student Management System.
+- Connects to the backend API and reflects deployment/auth flows.
+
+## 4. Architecture
+- Client layer built with React and Vite (`src/`, `public/`, `index.html`, `vite.config.js`).
+- Linting and CI checks via ESLint and GitHub Actions (`.github/workflows`).
+
+## 5. Technology Stack
+- Frontend: React, Vite, JavaScript, CSS, HTML
+- Tooling: ESLint, GitHub Actions
+- Hosting Target: Netlify
+
+## 6. Deployment & Verification
+- Target deployment: `student-management-st.netlify.app`
+- Local check: `npm ci` (or `npm install`), `npm run lint`, and `npm run build`.
 - Confirm API base URL and CORS settings before testing auth/dashboard flows.
 
-## Known Limitations & License
-- Free-tier hosting (Netlify, Render, TiDB) can sleep or hit trial limits.
-- PolyForm Strict License 1.0.0 (`LICENSE.md`).
+## 7. Related Repositories
+- `PRODUCTION_student-management-backend` — Node.js / Express API service on Render.
+
+## 8. Maintainer
+Verkiel-cmd — https://github.com/Verkiel-cmd
+
+## 9. License
+PolyForm Strict License 1.0.0 (see `LICENSE.md`).
 
 ### 🔍 Current Hosting Free Trial Status:
 | Platform  | Status         |
