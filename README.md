@@ -65,7 +65,7 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 ### 🔍 Current Hosting Free Trial Status:
 | Platform  | Status         |
 |-----------|----------------|
-| Aiven     | ✅ Running    |
+| TiDB     | ✅ Running    |
 | Render    | ✅ Running    |      
 | Netlify   | ✅ Running    |      
 
