@@ -60,7 +60,21 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 
 **Use** means anything you do with the software requiring one of your licenses.
 
----
+# Student Management System — Frontend
+
+React + Vite admin dashboard prototype for the Student Management System.
+
+## Overview
+- Live target: `student-management-st.netlify.app`
+- Stack: React, Vite, ESLint, GitHub Actions
+
+## Verification & Testing
+- Run `npm ci` (or `npm install`), `npm run lint`, and `npm run build`.
+- Confirm API base URL and CORS settings before testing auth/dashboard flows.
+
+## Known Limitations & License
+- Free-tier hosting (Netlify, Render, TiDB) can sleep or hit trial limits.
+- PolyForm Strict License 1.0.0 (`LICENSE.md`).
 
 ### 🔍 Current Hosting Free Trial Status:
 | Platform  | Status         |
